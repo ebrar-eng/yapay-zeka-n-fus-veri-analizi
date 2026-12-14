@@ -1,11 +1,11 @@
 ## Ülke Nüfus Artış Hızı Modellemesi
 
-Bu proje, Kaggle üzerinden temin edilen Dünya Bankası kaynaklı ülke nüfus veri seti (`countries_population.csv`) kullanılarak **Panel Veri Analizi** modülü kapsamında hazırlanmıştır.
+Bu proje, Kaggle üzerinden temin edilen Dünya Bankası kaynaklı ülke nüfus veri seti (`countries_population.csv`) kullanılarak **Panel Veri Analizi** kapsamında hazırlanmıştır.
 
 ## Proje Klasör Yapısı
 
 ```text
-yapay_zeka_nüfus_veri_analizi/
+yapay-zeka-n-fus-veri-analizi/
 ├── data/
 │   └── countries_population.csv   # Ham veri seti
 ├── src/
@@ -29,4 +29,4 @@ python main.py
 ```
 
 Tüm rastgelelik barındıran adımlarda tekrarlanabilirlik için `random_state = 42` sabitlenmiştir. Veri sızıntısını önlemek adına aykırı değer baskılama, `RobustScaler` ölçeklendirme ve birim etkilerinin merkezlenmesi yalnızca eğitim seti (1964–2008) üzerinde öğrenilip test setine (2009–2018) uygulanmıştır.
-#
+
