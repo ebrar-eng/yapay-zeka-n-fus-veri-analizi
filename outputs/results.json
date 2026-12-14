@@ -1,0 +1,261 @@
+{
+  "random_state": 42,
+  "structure_info": {
+    "n_entities": 263,
+    "min_year": 1960,
+    "max_year": 2018,
+    "n_years": 59,
+    "total_obs": 15409,
+    "expected_balanced_obs": 15517,
+    "missing_country_year_cells": 108,
+    "is_balanced": false,
+    "unbalanced_entities": {
+      "Eritrea": 52,
+      "Kuwait": 56,
+      "Serbia": 29,
+      "Sint Maarten (Dutch part)": 21,
+      "West Bank and Gaza": 29
+    },
+    "missing_by_col": {
+      "Population Growth": 263,
+      "Growth Rate (%)": 263
+    }
+  },
+  "interpolated_records": [
+    {
+      "Country": "Kuwait",
+      "interpolated_years": [
+        1992,
+        1993,
+        1994
+      ],
+      "count": 3
+    }
+  ],
+  "n_common_entities": 263,
+  "train_obs": 11737,
+  "test_obs": 2623,
+  "train_year_range": [
+    1964,
+    2008
+  ],
+  "test_year_range": [
+    2009,
+    2018
+  ],
+  "clipped_counts_train": {
+    "lag1_growth": 236,
+    "lag2_growth": 236,
+    "lag3_growth": 236,
+    "lag1_log_pop": 236,
+    "lag1_signed_log_diff": 236,
+    "Growth Rate (%)": 236
+  },
+  "clipped_counts_test": {
+    "lag1_growth": 55,
+    "lag2_growth": 55,
+    "lag3_growth": 56,
+    "lag1_log_pop": 50,
+    "lag1_signed_log_diff": 85,
+    "Growth Rate (%)": 52
+  },
+  "hausman": {
+    "chi2_stat": 1192.4563,
+    "df": 6,
+    "p_value": 0.0,
+    "preferred_model": "Sabit Etkiler (Fixed Effects)",
+    "reject_h0": true
+  },
+  "fe_params": {
+    "lag1_growth": 2.0686,
+    "lag2_growth": -0.1652,
+    "lag3_growth": -0.3619,
+    "lag1_log_pop": -0.64,
+    "lag1_signed_log_diff": 0.0094,
+    "time_trend": 0.0033
+  },
+  "re_params": {
+    "lag1_growth": 2.2347,
+    "lag2_growth": -0.2362,
+    "lag3_growth": -0.2643,
+    "lag1_log_pop": 0.0066,
+    "lag1_signed_log_diff": -0.0096,
+    "time_trend": -0.0211
+  },
+  "metrics_train": {
+    "Sabit Etkiler (FE)": {
+      "Within_R2": 0.8677,
+      "Between_R2": 1.0,
+      "Overall_R2": 0.946,
+      "Panel_RMSE": 0.3185,
+      "AIC": -26319.63,
+      "BIC": -24336.96
+    },
+    "Rassal Etkiler (RE)": {
+      "Within_R2": 0.859,
+      "Between_R2": 0.9964,
+      "Overall_R2": 0.9404,
+      "Panel_RMSE": 0.3348,
+      "AIC": -25667.91,
+      "BIC": -25608.94
+    },
+    "Panel Gradient Boosting": {
+      "Within_R2": 0.915,
+      "Between_R2": 0.9993,
+      "Overall_R2": 0.965,
+      "Panel_RMSE": 0.2567,
+      "AIC": -31511.17,
+      "BIC": -29985.48
+    }
+  },
+  "metrics_test": {
+    "Sabit Etkiler (FE)": {
+      "Within_R2": 0.6142,
+      "Between_R2": 0.9888,
+      "Overall_R2": 0.9379,
+      "Panel_RMSE": 0.3157
+    },
+    "Rassal Etkiler (RE)": {
+      "Within_R2": 0.5647,
+      "Between_R2": 0.9957,
+      "Overall_R2": 0.9371,
+      "Panel_RMSE": 0.3176
+    },
+    "Panel Gradient Boosting": {
+      "Within_R2": 0.6568,
+      "Between_R2": 0.9883,
+      "Overall_R2": 0.9433,
+      "Panel_RMSE": 0.3017
+    }
+  },
+  "best_model_name": "Panel Gradient Boosting",
+  "shap_ranking": [
+    {
+      "feature": "lag1_growth",
+      "label": "1 Yıl Gecikmeli Artış Hızı (t-1)",
+      "mean_abs_shap": 1.1111
+    },
+    {
+      "feature": "lag3_growth",
+      "label": "3 Yıl Gecikmeli Artış Hızı (t-3)",
+      "mean_abs_shap": 0.1265
+    },
+    {
+      "feature": "entity_baseline",
+      "label": "Birim Etkisi (Ülke Baz Seviyesi)",
+      "mean_abs_shap": 0.0978
+    },
+    {
+      "feature": "lag2_growth",
+      "label": "2 Yıl Gecikmeli Artış Hızı (t-2)",
+      "mean_abs_shap": 0.0368
+    },
+    {
+      "feature": "lag1_signed_log_diff",
+      "label": "1 Yıl Gecikmeli Log Nüfus Değişimi",
+      "mean_abs_shap": 0.0254
+    },
+    {
+      "feature": "time_trend",
+      "label": "Zaman Eğilimi (Yıl - 1960)",
+      "mean_abs_shap": 0.0189
+    },
+    {
+      "feature": "lag1_log_pop",
+      "label": "1 Yıl Gecikmeli Log Nüfus (t-1)",
+      "mean_abs_shap": 0.0027
+    }
+  ],
+  "permutation_ranking": [
+    {
+      "feature": "lag1_growth",
+      "label": "1 Yıl Gecikmeli Artış Hızı (t-1)",
+      "importance_mean": 1.5676,
+      "importance_std": 0.0171
+    },
+    {
+      "feature": "lag3_growth",
+      "label": "3 Yıl Gecikmeli Artış Hızı (t-3)",
+      "importance_mean": 0.1881,
+      "importance_std": 0.0054
+    },
+    {
+      "feature": "lag2_growth",
+      "label": "2 Yıl Gecikmeli Artış Hızı (t-2)",
+      "importance_mean": 0.0662,
+      "importance_std": 0.0028
+    },
+    {
+      "feature": "entity_baseline",
+      "label": "Birim Etkisi (Ülke Baz Seviyesi)",
+      "importance_mean": 0.052,
+      "importance_std": 0.0041
+    },
+    {
+      "feature": "lag1_signed_log_diff",
+      "label": "1 Yıl Gecikmeli Log Nüfus Değişimi",
+      "importance_mean": 0.0305,
+      "importance_std": 0.0018
+    },
+    {
+      "feature": "time_trend",
+      "label": "Zaman Eğilimi (Yıl - 1960)",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "lag1_log_pop",
+      "label": "1 Yıl Gecikmeli Log Nüfus (t-1)",
+      "importance_mean": -0.0002,
+      "importance_std": 0.0006
+    }
+  ],
+  "error_analysis": {
+    "best_model_name": "Panel Gradient Boosting",
+    "within_0_5_pct_share": 94.78,
+    "within_1_0_pct_share": 98.13,
+    "top_errors": [
+      {
+        "Country": "Sint Maarten (Dutch part)",
+        "Year": 2012,
+        "Actual": 3.604,
+        "Predicted": -0.946,
+        "Abs_Error": 4.55
+      },
+      {
+        "Country": "Nauru",
+        "Year": 2017,
+        "Actual": -1.259,
+        "Predicted": 3.035,
+        "Abs_Error": 4.294
+      },
+      {
+        "Country": "Nauru",
+        "Year": 2013,
+        "Actual": 5.273,
+        "Predicted": 1.883,
+        "Abs_Error": 3.39
+      },
+      {
+        "Country": "Seychelles",
+        "Year": 2011,
+        "Actual": -1.259,
+        "Predicted": 1.846,
+        "Abs_Error": 3.105
+      },
+      {
+        "Country": "Sint Maarten (Dutch part)",
+        "Year": 2013,
+        "Actual": 5.678,
+        "Predicted": 3.239,
+        "Abs_Error": 2.439
+      }
+    ]
+  },
+  "figures": {
+    "shap": "/working_dir/c_1e575fa05ee79b91/artifacts/file_generation/ttl=63d/intermediate/panel_veri_projesi/outputs/figures/shap_summary_plot.png",
+    "permutation": "/working_dir/c_1e575fa05ee79b91/artifacts/file_generation/ttl=63d/intermediate/panel_veri_projesi/outputs/figures/permutation_importance.png",
+    "comparison": "/working_dir/c_1e575fa05ee79b91/artifacts/file_generation/ttl=63d/intermediate/panel_veri_projesi/outputs/figures/model_comparison.png",
+    "error_analysis": "/working_dir/c_1e575fa05ee79b91/artifacts/file_generation/ttl=63d/intermediate/panel_veri_projesi/outputs/figures/error_analysis.png"
+  }
+}
