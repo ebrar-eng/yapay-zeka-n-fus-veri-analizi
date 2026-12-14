@@ -5,7 +5,7 @@ Bu proje, Kaggle üzerinden temin edilen Dünya Bankası kaynaklı ülke nüfus 
 ## Proje Klasör Yapısı
 
 ```text
-yapay_zeka_nüfus_veri_projesi/
+yapay_zeka_nüfus_veri_analizi/
 ├── data/
 │   └── countries_population.csv   # Ham veri seti
 ├── src/
